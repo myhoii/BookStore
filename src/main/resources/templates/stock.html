@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(content=~{:: #content}, title=#{stock.title})}">
+    <body>
+        <section id="content">
+            <div class="card table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th th:text="#{cart.book}">Sách</th>
+                            <th class="num" th:text="#{cart.count}">Số lượng</th>
+                            <th th:text="#{stock.status}">Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${stock}">
+                            <td class="strong" th:text="${item.product.name}">Clean Code</td>
+                            <td class="num" th:text="${{item.quantity}}">10</td>
+                            <td>
+                                <span class="pill pill--out" th:if="${item.quantity.amount.intValue() &lt;= 0}" th:text="#{catalog.outOfStock}">Hết hàng</span>
+                                <span class="pill pill--warn" th:if="${item.quantity.amount.intValue() &gt; 0 and item.quantity.amount.intValue() &lt;= 3}" th:text="#{stock.low}">Sắp hết</span>
+                                <span class="pill pill--ok" th:if="${item.quantity.amount.intValue() &gt; 3}" th:text="#{catalog.inStock}">Còn hàng</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </body>
+</html>

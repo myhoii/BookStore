@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(content=~{:: #content}, title=${book.name}, hideTitle=true)}">
+    <body>
+        <section id="content">
+            <a class="back-link" th:href="@{/books}">&larr; <span th:text="#{nav.catalog}">Danh mục sách</span></a>
+
+            <div class="detail">
+                <div class="detail__cover">
+                    <div th:replace="~{fragments :: cover(${book}, 'cover--lg')}"></div>
+                </div>
+
+                <div class="detail__info">
+                    <span class="tag" th:text="${book.category}">Thể loại</span>
+                    <h1 class="detail__title" th:text="${book.name}">Clean Code</h1>
+                    <p class="detail__author">
+                        <span th:text="#{detail.author}">Tác giả</span>: <strong th:text="${book.author}">Tác giả</strong>
+                    </p>
+
+                    <p class="detail__price" th:text="${{book.price}}">29.99 €</p>
+                    <p class="detail__desc" th:text="${book.description}">Mô tả</p>
+
+                    <dl class="meta">
+                        <div><dt>ISBN</dt><dd th:text="${book.isbn}">123</dd></div>
+                        <div><dt th:text="#{detail.category}">Thể loại</dt><dd th:text="${book.category}">B</dd></div>
+                        <div><dt th:text="#{detail.numberInStock}">Tồn kho</dt><dd th:text="${quantity}">10</dd></div>
+                    </dl>
+
+                    <form class="buy" method="post" th:action="@{/cart}" th:if="${orderable}">
+                        <input type="hidden" name="pid" th:value="${book.id}"/>
+                        <div class="field field--inline">
+                            <label for="number" th:text="#{detail.number}">Số lượng</label>
+                            <div class="stepper">
+                                <button type="button" class="stepper__btn" data-step="-1" aria-label="Giảm">&minus;</button>
+                                <input id="number" type="number" name="number" min="1" th:max="${maxPerOrder}" step="1" value="1"/>
+                                <button type="button" class="stepper__btn" data-step="1" aria-label="Tăng">+</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--lg" th:text="#{detail.addToCart}">Thêm vào giỏ hàng</button>
+                    </form>
+
+                    <div class="alert alert--error" th:unless="${orderable}" th:text="#{detail.outOfStock}">Hết hàng</div>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

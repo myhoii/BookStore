@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(content=~{:: #content}, title=#{${title}})}">
+    <body>
+        <section id="content">
+            <form class="searchbar" method="get" th:action="@{/books}" role="search">
+                <input type="search" name="q" th:value="${q}" th:placeholder="#{catalog.search}" aria-label="Tìm sách"/>
+                <button class="btn btn--primary" type="submit" th:text="#{home.searchBtn}">Tìm</button>
+                <a class="btn btn--ghost" th:href="@{/books}" th:if="${q != null and !q.isBlank()}" th:text="#{catalog.clear}">Xóa</a>
+            </form>
+
+            <div class="chips" role="navigation" aria-label="Thể loại">
+                <a class="chip" th:classappend="${selectedCategory == null} ? 'is-active'" th:href="@{/books}" th:text="#{catalog.all}">Tất cả</a>
+                <a class="chip" th:each="c : ${categories}" th:classappend="${c == selectedCategory} ? 'is-active'"
+                   th:href="@{/books(category=${c})}" th:text="${c}">Thể loại</a>
+            </div>
+
+            <p class="muted result-count" th:text="#{catalog.count(${#lists.size(cards)})}">10 cuốn sách</p>
+
+            <div class="empty" th:if="${#lists.isEmpty(cards)}">
+                <p th:text="#{catalog.empty}">Không tìm thấy sách phù hợp.</p>
+                <a class="btn btn--ghost" th:href="@{/books}" th:text="#{catalog.all}">Tất cả</a>
+            </div>
+
+            <div class="grid">
+                <article class="book-card" th:each="card : ${cards}">
+                    <a class="book-card__cover" th:href="@{/book/{id}(id=${card.book().id})}"
+                       th:attr="aria-label=${card.book().name}">
+                        <div th:replace="~{fragments :: cover(${card.book()}, 'cover--sm')}"></div>
+                    </a>
+                    <div class="book-card__body">
+                        <h3 class="book-card__title">
+                            <a th:href="@{/book/{id}(id=${card.book().id})}" th:text="${card.book().name}">Clean Code</a>
+                        </h3>
+                        <p class="muted book-card__author" th:text="${card.book().author}">Tác giả</p>
+
+                        <div class="book-card__foot">
+                            <span class="price" th:text="${{card.book().price}}">29.99 €</span>
+                            <span class="pill pill--ok" th:if="${card.inStock()}" th:text="#{catalog.inStock}">Còn hàng</span>
+                            <span class="pill pill--out" th:unless="${card.inStock()}" th:text="#{catalog.outOfStock}">Hết hàng</span>
+                        </div>
+
+                        <form method="post" th:action="@{/cart}" th:if="${card.inStock()}">
+                            <input type="hidden" name="pid" th:value="${card.book().id}"/>
+                            <input type="hidden" name="number" value="1"/>
+                            <button type="submit" class="btn btn--soft btn--block btn--sm" th:text="#{detail.addToCart}">Thêm vào giỏ hàng</button>
+                        </form>
+                        <a class="btn btn--ghost btn--block btn--sm" th:unless="${card.inStock()}"
+                           th:href="@{/book/{id}(id=${card.book().id})}" th:text="#{catalog.viewDetail}">Xem chi tiết</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </body>
+</html>

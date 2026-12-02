@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <!-- Bìa sách tạo bằng CSS: màu sinh ra từ tên sách nên mỗi cuốn một màu cố định -->
+        <div th:fragment="cover(book, size)" class="cover" th:classappend="${size}"
+             th:with="hue=${(book.name.hashCode() % 360 + 360) % 360}" th:style="|--hue:${hue}|">
+            <span class="cover__cat" th:text="${book.category}">Thể loại</span>
+            <span class="cover__title" th:text="${book.name}">Clean Code</span>
+            <span class="cover__author" th:text="${book.author}">Tác giả</span>
+        </div>
+    </body>
+</html>

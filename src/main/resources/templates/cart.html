@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{:: #content}, title=#{cart.title})}">
+    <body>
+        <section id="content">
+            <div class="cart" th:unless="${cart.empty}">
+                <div class="card table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th th:text="#{cart.book}">Sách</th>
+                                <th class="num" th:text="#{cart.count}">Số lượng</th>
+                                <th class="num" th:text="#{cart.price}">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="item : ${cart}">
+                                <td>
+                                    <a class="strong" th:href="@{/book/{id}(id=${item.product.id})}" th:text="${item.productName}">Clean Code</a>
+                                </td>
+                                <td class="num" th:text="${item.quantity}">1</td>
+                                <td class="num" th:text="${{item.price}}">29.99 €</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <aside class="card summary">
+                    <h2 th:text="#{cart.summary}">Tóm tắt đơn hàng</h2>
+                    <div class="summary__total">
+                        <span th:text="#{cart.total}">Tổng cộng</span>
+                        <strong th:text="${{cart.price}}">0</strong>
+                    </div>
+
+                    <form sec:authorize="hasRole('CUSTOMER')" method="post" th:action="@{/checkout}">
+                        <button type="submit" class="btn btn--primary btn--lg btn--block" th:text="#{cart.buy}">Đặt hàng</button>
+                    </form>
+                    <p class="muted small" sec:authorize="!hasRole('CUSTOMER')" th:text="#{cart.customerOnly}">Chỉ khách hàng mới đặt hàng được.</p>
+
+                    <form method="post" th:action="@{/cart/clear}">
+                        <button type="submit" class="btn btn--ghost btn--block" th:text="#{cart.clear}">Xóa giỏ hàng</button>
+                    </form>
+                    <a class="btn btn--link btn--block" th:href="@{/books}" th:text="#{cart.continue}">Tiếp tục mua sắm</a>
+                </aside>
+            </div>
+
+            <div class="empty" th:if="${cart.empty}">
+                <p th:text="#{cart.empty}">Giỏ hàng của bạn đang trống.</p>
+                <a class="btn btn--primary" th:href="@{/books}" th:text="#{cart.continue}">Tiếp tục mua sắm</a>
+            </div>
+        </section>
+    </body>
+</html>

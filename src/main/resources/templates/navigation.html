@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <body>
+        <header class="site-header" th:fragment="navigation">
+            <div class="container site-header__bar">
+                <a class="brand" th:href="@{/}">
+                    <span class="brand__mark" aria-hidden="true">B</span>
+                    <span class="brand__name" th:text="#{home.title}">BookStore</span>
+                </a>
+
+                <nav class="main-nav" aria-label="Điều hướng chính">
+                    <a th:href="@{/}" th:text="#{nav.home}">Trang chủ</a>
+                    <a th:href="@{/books}" th:text="#{nav.catalog}">Danh mục sách</a>
+                    <a th:href="@{/orders}" sec:authorize="hasRole('BOSS')" th:text="#{nav.orders}">Đơn hàng</a>
+                    <a th:href="@{/stock}" sec:authorize="hasRole('BOSS')" th:text="#{nav.stock}">Tồn kho</a>
+                </nav>
+
+                <div class="header-actions">
+                    <a class="cart-link" th:href="@{/cart}">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+                            <path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/>
+                        </svg>
+                        <span th:text="#{nav.cart}">Giỏ hàng</span>
+                        <span class="badge"
+                              th:if="${session.cart != null and !session.cart.isEmpty()}"
+                              th:text="${session.cart.toList().size()}">2</span>
+                    </a>
+
+                    <span class="user-chip" sec:authorize="isAuthenticated()">
+                        <span class="user-chip__avatar" aria-hidden="true">&#9679;</span>
+                        <span sec:authentication="name">an</span>
+                    </span>
+
+                    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                        <button type="submit" class="btn btn--ghost btn--sm" th:text="#{nav.logout}">Đăng xuất</button>
+                    </form>
+                    <a class="btn btn--primary btn--sm" th:href="@{/login}" sec:authorize="!isAuthenticated()"
+                       th:text="#{nav.login}">Đăng nhập</a>
+                </div>
+            </div>
+        </header>
+    </body>
+</html>

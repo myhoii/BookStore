@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(content=~{:: #content}, title=#{orders.title})}">
+    <body>
+        <section id="content">
+            <div class="section-head">
+                <h2 th:text="#{orders.completed}">Đơn hàng đã hoàn tất</h2>
+                <span class="pill pill--ok" th:text="#{orders.count(${ordersCompleted.toList().size()})}">3 đơn</span>
+            </div>
+
+            <div class="empty" th:if="${ordersCompleted.isEmpty()}">
+                <p th:text="#{orders.empty}">Chưa có đơn hàng nào.</p>
+            </div>
+
+            <div class="card table-wrap" th:unless="${ordersCompleted.isEmpty()}">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th th:text="#{orders.date}">Ngày</th>
+                            <th th:text="#{orders.customer}">Khách</th>
+                            <th class="num" th:text="#{orders.total}">Tổng tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="order : ${ordersCompleted}">
+                            <td th:text="${#temporals.format(order.dateCreated, 'dd.MM.yyyy HH:mm')}">01.01.2026 10:00</td>
+                            <td class="mono" th:text="${order.userAccountIdentifier}">an</td>
+                            <td class="num" th:text="${{order.total}}">29.99 €</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </body>
+</html>

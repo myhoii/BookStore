@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(~{:: #content})}">
+    <body>
+        <section id="content">
+            <div class="hero">
+                <div class="hero__text">
+                    <p class="eyebrow" th:text="#{home.eyebrow}">Hiệu sách trực tuyến</p>
+                    <h2 class="hero__title" th:text="#{home.heroTitle}">Tìm cuốn sách tiếp theo của bạn</h2>
+                    <p class="lead" th:text="#{home.heroText}">Mô tả</p>
+
+                    <form class="searchbar" method="get" th:action="@{/books}" role="search">
+                        <input type="search" name="q" th:placeholder="#{catalog.search}" aria-label="Tìm sách"
+                               placeholder="Tìm theo tên sách hoặc tác giả"/>
+                        <button type="submit" class="btn btn--primary" th:text="#{home.searchBtn}">Tìm</button>
+                    </form>
+
+                    <p class="greeting" sec:authorize="isAuthenticated()">
+                        <span th:text="#{home.greeting}">Xin chào,</span>
+                        <strong sec:authentication="name">an</strong>
+                    </p>
+                    <p class="greeting" sec:authorize="!isAuthenticated()">
+                        <a th:href="@{/login}" th:text="#{home.loginHint}">Đăng nhập để đặt hàng</a>
+                    </p>
+                </div>
+
+                <div class="hero__art" aria-hidden="true">
+                    <div class="cover cover--md" style="--hue:155"><span class="cover__cat">Lập trình</span><span class="cover__title">Clean Code</span><span class="cover__author">Robert C. Martin</span></div>
+                    <div class="cover cover--md" style="--hue:18"><span class="cover__cat">Văn học</span><span class="cover__title">Nhà giả kim</span><span class="cover__author">Paulo Coelho</span></div>
+                    <div class="cover cover--md" style="--hue:215"><span class="cover__cat">Khoa học</span><span class="cover__title">Sapiens</span><span class="cover__author">Yuval Noah Harari</span></div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <h3 th:text="#{home.f1.title}">Tồn kho chính xác</h3>
+                    <p th:text="#{home.f1.text}">Mô tả</p>
+                </div>
+                <div class="feature">
+                    <h3 th:text="#{home.f2.title}">Đặt hàng nhanh</h3>
+                    <p th:text="#{home.f2.text}">Mô tả</p>
+                </div>
+                <div class="feature">
+                    <h3 th:text="#{home.f3.title}">Thanh toán tiền mặt</h3>
+                    <p th:text="#{home.f3.text}">Mô tả</p>
+                </div>
+            </div>
+
+            <p class="center">
+                <a class="btn btn--primary btn--lg" th:href="@{/books}" th:text="#{nav.catalog}">Danh mục sách</a>
+            </p>
+        </section>
+    </body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(content)">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap"/>
+        <link th:href="@{/resources/css/style.css}" rel="stylesheet" href="../static/resources/css/style.css"/>
+        <script th:src="@{/resources/js/app.js}" src="../static/resources/js/app.js" defer="defer"></script>
+        <title th:text="${#strings.isEmpty(title)} ? #{home.title} : |${title} · #{home.title}|">BookStore</title>
+    </head>
+    <body>
+        <a class="skip-link" href="#main" th:text="#{a11y.skip}">Bỏ qua điều hướng</a>
+
+        <th:block th:replace="~{navigation :: navigation}"></th:block>
+
+        <main id="main" class="container">
+            <div class="alert alert--error" role="alert" th:if="${error}">
+                <span th:text="${error}">Lỗi</span>
+                <button type="button" class="alert__close" data-dismiss="alert" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="alert alert--ok" role="status" th:if="${info}">
+                <span th:text="${info}">Thông báo</span>
+                <button type="button" class="alert__close" data-dismiss="alert" aria-label="Đóng">&times;</button>
+            </div>
+
+            <div class="page-head" th:if="${!#strings.isEmpty(title)}" th:unless="${hideTitle}">
+                <h1 th:text="${title}">Tiêu đề</h1>
+            </div>
+
+            <div th:insert="${content}"></div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <span th:text="#{footer.text}">© BookStore</span>
+            </div>
+        </footer>
+    </body>
+</html>
